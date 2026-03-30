@@ -1,0 +1,8 @@
+Name: Priyadharshan
+Roll Number: 35
+Project Name: Steganography Detector
+Project Category: Digital Forensics / Covert Channel Analysis
+GitHub URL: https://github.com/priyadharshan-vadivel/hacker-skct-35
+Total Commits: 7+
+Tools Used: Python, Pillow, NumPy, Jupyter Notebook
+Tool Summary: Detects hidden steganographic payloads in images using LSB analysis, chi-square statistical testing, Shannon entropy measurement, and raw string extraction from file bytes.

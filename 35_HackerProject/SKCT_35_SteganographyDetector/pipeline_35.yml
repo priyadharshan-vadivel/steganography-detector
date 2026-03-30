@@ -1,0 +1,58 @@
+project_name: SKCT_35_SteganographyDetector
+roll_number: "35"
+student_name: Priyadharshan
+tool: Steganography Detector
+version: "1.0"
+description: >
+  Three-stage pipeline for steganographic analysis of image files.
+  Detects hidden data using LSB analysis, chi-square testing, entropy
+  measurement, metadata inspection, and string extraction.
+
+stages:
+  - stage: 1
+    name: setup_lab
+    script: setup_lab.py
+    description: Install dependencies and create lab directory structure
+    outputs:
+      - demo_output/
+      - reports/
+      - screenshots/
+
+  - stage: 2
+    name: run_tool
+    script: run_tool.py
+    description: >
+      Generate three test images (clean, LSB-steg, high-entropy),
+      run steganography detection on each, and produce JSON reports.
+    depends_on: setup_lab
+    outputs:
+      - demo_output/tc1_clean.png
+      - demo_output/tc2_steg.png
+      - demo_output/tc3_noisy.png
+      - reports/report_tc1_clean_35.json
+      - reports/report_tc2_steg_35.json
+      - reports/report_tc3_noisy_35.json
+
+  - stage: 3
+    name: analyze_results
+    script: analyze_results.py
+    description: >
+      Load all JSON reports, produce a comparative summary table,
+      and print detailed per-image findings.
+    depends_on: run_tool
+    outputs:
+      - console summary table
+
+environment:
+  python: ">=3.8"
+  dependencies:
+    - pillow>=10.0.0
+    - numpy>=1.24.0
+
+lab_environment:
+  host_os: Kali Linux (VM)
+  target: Metasploitable2 (isolated VM — not used for this project)
+  hypervisor: VirtualBox / VMware
+  note: >
+    All image generation and analysis is performed on attacker VM only.
+    No external systems are involved.
